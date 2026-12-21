@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@theme{--color-navy:#0B2545;--color-teal:#0E9F9A;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif;}
+body{background:#F3F6F9;color:#14213D}
+input,select,textarea{width:100%;border:1px solid #d4dce6;border-radius:.5rem;padding:.5rem .75rem;background:#fff;font-size:.875rem}
+input:focus,select:focus,textarea:focus{outline:2px solid #0E9F9A;border-color:transparent}
+
+html,body{overflow-x:hidden}input,select,textarea{font-size:16px}@media(min-width:768px){input,select,textarea{font-size:.875rem}}
