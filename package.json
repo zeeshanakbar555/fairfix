@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> dc8ac0e1d6dc9ecb9cf1ca5279f264b243dc106a
 {
   "name": "fairfix",
   "private": true,
@@ -24,4 +28,11 @@
   "engines": {
     "node": ">=18"
   }
+<<<<<<< HEAD
 }
+=======
+}
+=======
+{"name":"fairfix","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"jspdf":"^4.2.1","lucide-react":"^0.383.0","react":"^18.3.1","react-dom":"^18.3.1","react-router-dom":"^6.26.0","recharts":"^2.12.7"},"devDependencies":{"@tailwindcss/vite":"^4.0.0","@vitejs/plugin-react":"^4.3.1","tailwindcss":"^4.0.0","vite":"^5.4.0"}}
+>>>>>>> 672baaaabe209a9747345c71fa0bb90c23bc7d2e
+>>>>>>> dc8ac0e1d6dc9ecb9cf1ca5279f264b243dc106a

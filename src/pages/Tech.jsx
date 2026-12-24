@@ -1,5 +1,17 @@
 import {useState} from 'react';import {Briefcase,Inbox,CheckCircle2,Wallet,Star,Hammer,AlertTriangle} from 'lucide-react';
+<<<<<<< HEAD
 import * as db from '../services/db';import {useApp,useData} from '../ctx.jsx';import {Badge,Card,Stat,Btn,Field,Table,Empty,Modal,money,fdate,fd,dlQuote,Proof} from '../ui.jsx';
+=======
+<<<<<<< HEAD
+import * as db from '../services/db';import {useApp,useData} from '../ctx.jsx';import {Badge,Card,Stat,Btn,Field,Table,Empty,Modal,money,fdate,fd,dlQuote,Proof} from '../ui.jsx';
+=======
+<<<<<<< HEAD
+import * as db from '../services/db';import {useApp,useData} from '../ctx.jsx';import {Badge,Card,Stat,Btn,Field,Table,Empty,Modal,money,fdate,fd,dlQuote,Proof} from '../ui.jsx';
+=======
+import * as db from '../services/db';import {useApp,useData} from '../ctx.jsx';import {Badge,Card,Stat,Btn,Field,Table,Empty,Modal,money,fdate,fd,dlQuote} from '../ui.jsx';
+>>>>>>> ebcd0318b699bf27a10d9bcc0747e09cb2db6b08
+>>>>>>> 672baaaabe209a9747345c71fa0bb90c23bc7d2e
+>>>>>>> dc8ac0e1d6dc9ecb9cf1ca5279f264b243dc106a
 const useMe=()=>{const {me,toast}=useApp();useData('users');return{me:db.get('users',me.id),toast}};
 const Blocked=({me})=>me.status==='verified'?null:<div className={`rounded-xl p-4 mb-4 text-sm border ${me.status==='blocked'?'bg-red-50 border-red-200 text-red-800':'bg-amber-50 border-amber-200 text-amber-800'}`}><AlertTriangle className="inline mr-2" size={16}/>
  {me.status==='blocked'?'Your account is blocked. You cannot accept jobs or send quotations. Contact FairFix support to appeal.':me.status==='pending'?'Verification pending. You can browse requests, but accepting jobs unlocks once an admin verifies you.':`Verification rejected${me.rejectReason?`: ${me.rejectReason}`:''}. Update your documents and contact support.`}</div>;
@@ -20,14 +32,50 @@ export function Profile(){const {me,toast}=useMe();return <Card title="Technicia
  <Field label="Verification documents (demo)"><input type="file" name="docs" multiple/></Field><p className="text-xs text-slate-500 mb-3">On file: {me.docs?.join(', ')||'none'}</p><Btn>Save profile</Btn></form></Card>}
 export function Requests(){const {me,toast}=useMe(),rq=useData('requests').filter(r=>r.status==='open'),qs=useData('quotes'),us=useData('users'),[q,setQ]=useState(null),[items,setI]=useState([{name:'',brand:'',price:'',qty:1}]);
  const total=items.reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0);const [labor,setL]=useState(0);
+<<<<<<< HEAD
  const send=e=>{const f=fd(e);if(!ok(me,toast))return;const it=items.filter(x=>x.name&&+x.price>0).map(x=>({name:x.name,brand:x.brand.trim(),price:+x.price,qty:+x.qty||1}));if(it.some(x=>!x.brand))return toast('Add the company name for every part.','err');if(!it.length||!f.eta)return toast('Add at least one part and an estimated time.','err');
   const nq=db.add('quotes',{requestId:q.id,techId:me.id,items:it,labor:+labor,total:total+ +labor,eta:f.eta,notes:f.notes,status:'pending'},'Q');dlQuote(nq,me.name,q.title);toast('Quotation sent to customer. PDF downloaded.');setQ(null);setI([{name:'',brand:'',price:'',qty:1}])};
+=======
+<<<<<<< HEAD
+ const send=e=>{const f=fd(e);if(!ok(me,toast))return;const it=items.filter(x=>x.name&&+x.price>0).map(x=>({name:x.name,brand:x.brand.trim(),price:+x.price,qty:+x.qty||1}));if(it.some(x=>!x.brand))return toast('Add the company name for every part.','err');if(!it.length||!f.eta)return toast('Add at least one part and an estimated time.','err');
+  const nq=db.add('quotes',{requestId:q.id,techId:me.id,items:it,labor:+labor,total:total+ +labor,eta:f.eta,notes:f.notes,status:'pending'},'Q');dlQuote(nq,me.name,q.title);toast('Quotation sent to customer. PDF downloaded.');setQ(null);setI([{name:'',brand:'',price:'',qty:1}])};
+=======
+<<<<<<< HEAD
+ const send=e=>{const f=fd(e);if(!ok(me,toast))return;const it=items.filter(x=>x.name&&+x.price>0).map(x=>({name:x.name,brand:x.brand.trim(),price:+x.price,qty:+x.qty||1}));if(it.some(x=>!x.brand))return toast('Add the company name for every part.','err');if(!it.length||!f.eta)return toast('Add at least one part and an estimated time.','err');
+  const nq=db.add('quotes',{requestId:q.id,techId:me.id,items:it,labor:+labor,total:total+ +labor,eta:f.eta,notes:f.notes,status:'pending'},'Q');dlQuote(nq,me.name,q.title);toast('Quotation sent to customer. PDF downloaded.');setQ(null);setI([{name:'',brand:'',price:'',qty:1}])};
+=======
+<<<<<<< HEAD
+ const send=e=>{const f=fd(e);if(!ok(me,toast))return;const it=items.filter(x=>x.name&&+x.price>0).map(x=>({name:x.name,brand:x.brand.trim(),price:+x.price,qty:+x.qty||1}));if(it.some(x=>!x.brand))return toast('Add the company name for every part.','err');if(!it.length||!f.eta)return toast('Add at least one part and an estimated time.','err');
+  const nq=db.add('quotes',{requestId:q.id,techId:me.id,items:it,labor:+labor,total:total+ +labor,eta:f.eta,notes:f.notes,status:'pending'},'Q');dlQuote(nq,me.name,q.title);toast('Quotation sent to customer. PDF downloaded.');setQ(null);setI([{name:'',brand:'',price:'',qty:1}])};
+=======
+ const send=e=>{const f=fd(e);if(!ok(me,toast))return;const it=items.filter(x=>x.name&&+x.price>0).map(x=>({name:x.name,price:+x.price,qty:+x.qty||1}));if(!it.length||!f.eta)return toast('Add at least one part and an estimated time.','err');
+  const nq=db.add('quotes',{requestId:q.id,techId:me.id,items:it,labor:+labor,total:total+ +labor,eta:f.eta,notes:f.notes,status:'pending'},'Q');dlQuote(nq,me.name,q.title);toast('Quotation sent to customer. File downloaded.');setQ(null);setI([{name:'',price:'',qty:1}])};
+>>>>>>> 9eaec121ac61e02d6539e872272d84856a2e6845
+>>>>>>> ebcd0318b699bf27a10d9bcc0747e09cb2db6b08
+>>>>>>> 672baaaabe209a9747345c71fa0bb90c23bc7d2e
+>>>>>>> dc8ac0e1d6dc9ecb9cf1ca5279f264b243dc106a
  return <div><Blocked me={me}/><div className="grid md:grid-cols-2 gap-4">{rq.map(r=>{const sent=qs.some(x=>x.requestId===r.id&&x.techId===me.id);return <Card key={r.id} title={r.title}><p className="text-sm">{r.description}</p><p className="text-xs text-slate-500 my-2">{r.category} · {r.location} · {us.find(u=>u.id===r.customerId)?.name} · {r.photos.length} photo(s) {r.photos.join(', ')}</p>
   {sent?<Badge s="Accepted"/>:<Btn onClick={()=>ok(me,toast)&&setQ(r)}>Send quotation</Btn>}</Card>})}{!rq.length&&<Empty text="No open requests right now."/>}</div>
  {q&&<Modal title={`Quotation for: ${q.title}`} onClose={()=>setQ(null)}><form onSubmit={send}><div className="overflow-x-auto">{items.map((x,i)=><div key={i} className="grid grid-cols-7 gap-2 mb-2 min-w-[600px]"><input className="col-span-2" placeholder="Part name" value={x.name} onChange={e=>setI(items.map((y,j)=>j===i?{...y,name:e.target.value}:y))}/><input className="col-span-2" placeholder="Company / brand" value={x.brand} onChange={e=>setI(items.map((y,j)=>j===i?{...y,brand:e.target.value}:y))}/><input type="number" placeholder="Price" value={x.price} onChange={e=>setI(items.map((y,j)=>j===i?{...y,price:e.target.value}:y))}/><input type="number" placeholder="Qty" value={x.qty} onChange={e=>setI(items.map((y,j)=>j===i?{...y,qty:e.target.value}:y))}/><Btn type="button" v="o" onClick={()=>setI(items.filter((_,j)=>j!==i))}>×</Btn></div>)}
   </div><Btn type="button" v="o" onClick={()=>setI([...items,{name:'',brand:'',price:'',qty:1}])}>+ Add part</Btn><Field label="Labor charges"><input type="number" value={labor} onChange={e=>setL(e.target.value)}/></Field><Field label="Estimated completion time"><input name="eta" placeholder="e.g. 2 days"/></Field><Field label="Notes"><textarea name="notes" rows={2}/></Field>
   <div className="font-bold mb-3">Total: {money(total+ +labor)}</div><Btn>Submit quotation</Btn></form></Modal>}</div>}
+<<<<<<< HEAD
 export function Quotations(){const {me}=useMe(),q=useData('quotes').filter(x=>x.techId===me.id);return <Card title="My quotations"><Table rows={q} cols={[['ID',x=>x.id],['Request',x=>db.get('requests',x.requestId)?.title],['Total',x=>money(x.total)],['ETA',x=>x.eta],['Status',x=><Badge s={x.status}/>],['File',x=><Btn v="o" onClick={()=>dlQuote(x,me.name,db.get('requests',x.requestId)?.title)}>Download PDF</Btn>]]}/></Card>}
+=======
+<<<<<<< HEAD
+export function Quotations(){const {me}=useMe(),q=useData('quotes').filter(x=>x.techId===me.id);return <Card title="My quotations"><Table rows={q} cols={[['ID',x=>x.id],['Request',x=>db.get('requests',x.requestId)?.title],['Total',x=>money(x.total)],['ETA',x=>x.eta],['Status',x=><Badge s={x.status}/>],['File',x=><Btn v="o" onClick={()=>dlQuote(x,me.name,db.get('requests',x.requestId)?.title)}>Download PDF</Btn>]]}/></Card>}
+=======
+<<<<<<< HEAD
+export function Quotations(){const {me}=useMe(),q=useData('quotes').filter(x=>x.techId===me.id);return <Card title="My quotations"><Table rows={q} cols={[['ID',x=>x.id],['Request',x=>db.get('requests',x.requestId)?.title],['Total',x=>money(x.total)],['ETA',x=>x.eta],['Status',x=><Badge s={x.status}/>],['File',x=><Btn v="o" onClick={()=>dlQuote(x,me.name,db.get('requests',x.requestId)?.title)}>Download PDF</Btn>]]}/></Card>}
+=======
+<<<<<<< HEAD
+export function Quotations(){const {me}=useMe(),q=useData('quotes').filter(x=>x.techId===me.id);return <Card title="My quotations"><Table rows={q} cols={[['ID',x=>x.id],['Request',x=>db.get('requests',x.requestId)?.title],['Total',x=>money(x.total)],['ETA',x=>x.eta],['Status',x=><Badge s={x.status}/>],['File',x=><Btn v="o" onClick={()=>dlQuote(x,me.name,db.get('requests',x.requestId)?.title)}>Download PDF</Btn>]]}/></Card>}
+=======
+export function Quotations(){const {me}=useMe(),q=useData('quotes').filter(x=>x.techId===me.id);return <Card title="My quotations"><Table rows={q} cols={[['ID',x=>x.id],['Request',x=>db.get('requests',x.requestId)?.title],['Total',x=>money(x.total)],['ETA',x=>x.eta],['Status',x=><Badge s={x.status}/>],['File',x=><Btn v="o" onClick={()=>dlQuote(x,me.name,db.get('requests',x.requestId)?.title)}>Download</Btn>]]}/></Card>}
+>>>>>>> 9eaec121ac61e02d6539e872272d84856a2e6845
+>>>>>>> ebcd0318b699bf27a10d9bcc0747e09cb2db6b08
+>>>>>>> 672baaaabe209a9747345c71fa0bb90c23bc7d2e
+>>>>>>> dc8ac0e1d6dc9ecb9cf1ca5279f264b243dc106a
 export function Jobs(){const {me,toast}=useMe(),b=useData('bookings').filter(x=>x.techId===me.id);
  const move=(x,s)=>{if(!ok(me,toast))return;db.upd('bookings',x.id,o=>({status:s,history:[...o.history,[s,new Date().toISOString()]],...(s==='Completed'?{payment:{status:'unpaid'}}:{})}));if(s==='Completed')db.notify(x.customerId,`Job ${x.id} is completed. Please pay ${money(x.total)} (online with screenshot, or cash to the technician) and rate your technician.`);toast(`Job marked ${s}.`)};const next={Accepted:'In Progress','In Progress':'Completed'};
  return <div><Blocked me={me}/><Card title="Accepted jobs"><Table rows={b} cols={[['Booking',x=>x.id],['Repair',x=>db.get('requests',x.requestId)?.title],['Customer',x=>{const c=db.get('users',x.customerId);return `${c?.name} · ${c?.phone}`}],['Total',x=>money(x.total)],['Status',x=><Badge s={x.status}/>],['Payment',x=>{if(x.status!=='Completed')return '—';const p=x.payment||{status:'unpaid'};return <div className="text-xs space-y-1"><Badge s={p.status}/>{p.method&&<div>{p.method}</div>}<Proof p={p}/>

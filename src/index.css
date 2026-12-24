@@ -17,7 +17,19 @@ html,body{overflow-x:hidden}input,select,textarea{font-size:16px}@media(min-widt
 .lift{animation:lift 6s ease-in-out infinite}
 .sway{animation:sway 9s ease-in-out infinite,fadein .6s}
 .glow{animation:glow 2s ease-in-out infinite}
+<<<<<<< HEAD
 section.bg-white{transition:transform .2s,box-shadow .2s}section.bg-white:hover{box-shadow:0 8px 20px rgba(11,37,69,.08)}
+=======
+<<<<<<< HEAD
+section.bg-white{transition:transform .2s,box-shadow .2s}section.bg-white:hover{box-shadow:0 8px 20px rgba(11,37,69,.08)}
+=======
+<<<<<<< HEAD
+section.bg-white{transition:transform .2s,box-shadow .2s}section.bg-white:hover{box-shadow:0 8px 20px rgba(11,37,69,.08)}
+=======
+section.bg-white{transition:transform .2s,box-shadow .2s}section.bg-white:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,37,69,.08)}
+>>>>>>> ebcd0318b699bf27a10d9bcc0747e09cb2db6b08
+>>>>>>> 672baaaabe209a9747345c71fa0bb90c23bc7d2e
+>>>>>>> dc8ac0e1d6dc9ecb9cf1ca5279f264b243dc106a
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 @keyframes ex{0%,12%{transform:translate(0,0)}42%,68%{transform:translate(var(--dx),var(--dy))}98%,100%{transform:translate(0,0)}}
