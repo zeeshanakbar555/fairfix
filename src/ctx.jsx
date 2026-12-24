@@ -14,5 +14,5 @@ export function Provider({children}){
   const u=db.add('users',o.role==='technician'?{...o,status:'pending',docs:[],area:'',experience:0,specialization:'Car'}:{...o,status:'active'},o.role[0].toUpperCase());
   localStorage.setItem('ff_session',u.id);tick(x=>x+1);return{user:u}};
  return <C.Provider value={{me,login,logout,register,toast}}>{children}
-  <div className="fixed bottom-4 right-4 z-[60] space-y-2">{toasts.map(t=><div key={t.id} className={`px-4 py-3 rounded-lg shadow-lg text-white text-sm ${t.type==='err'?'bg-red-600':'bg-navy'}`}>{t.m}</div>)}</div></C.Provider>;
+  <div className="fixed bottom-4 right-4 z-[60] space-y-2">{toasts.map(t=><div key={t.id} className={`page flex items-center px-4 py-3 rounded-lg shadow-lg text-white text-sm ${t.type==='err'?'bg-red-600':'bg-navy'}`}>{t.m}<button aria-label="Dismiss" className="ml-3 opacity-70 hover:opacity-100" onClick={()=>setT(a=>a.filter(y=>y.id!==t.id))}>×</button></div>)}</div></C.Provider>;
 }

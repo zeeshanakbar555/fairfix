@@ -7,6 +7,7 @@ export const get=(t,id)=>all(t).find(x=>x.id===id);
 export const add=(t,o,p=t[0].toUpperCase())=>{const r={id:uid(p),createdAt:new Date().toISOString(),...o};put(t,[...all(t),r]);return r};
 export const upd=(t,id,patch)=>{put(t,all(t).map(x=>x.id===id?{...x,...(typeof patch==='function'?patch(x):patch)}:x))};
 export const del=(t,id)=>put(t,all(t).filter(x=>x.id!==id));
+export const notify=(userId,text)=>add('notifications',{userId,text,read:false},'N');
 export const log=(action,target,description)=>add('logs',{action,target,description},'L');
 export const settings={commission:7,fee:2500,freeMonths:3,avgJob:6500,opex:85000};
 export const rating=tid=>{const r=all('reviews').filter(x=>x.techId===tid);return r.length?+(r.reduce((s,x)=>s+x.stars,0)/r.length).toFixed(1):0};
@@ -24,8 +25,8 @@ export function init(){
  put('categories',['Bike','Car','AC','Washing Machine'].map((n,i)=>({id:'CAT-'+i,name:n})));
  put('requests',[{id:'R-1001',customerId:'C-DEMO',category:'Car',title:'Brake noise when stopping',description:'Squealing noise from front wheels. Brake gari ruk ke awaz karti hai.',location:'Gulshan-e-Iqbal',photos:[],status:'open',createdAt:d(2)},
   {id:'R-1000',customerId:'C-2',category:'AC',title:'AC not cooling',description:'1.5 ton split AC blows warm air.',location:'DHA Phase 6',photos:[],status:'booked',createdAt:d(12)}]);
- put('quotes',[{id:'Q-2001',requestId:'R-1000',techId:'T-2',items:[{name:'Gas refill',price:3500,qty:1}],labor:1500,total:5000,eta:'1 day',notes:'Leak test included',status:'accepted',createdAt:d(11)}]);
- put('bookings',[{id:'B-3001',requestId:'R-1000',quoteId:'Q-2001',customerId:'C-2',techId:'T-2',total:5000,status:'Completed',history:[['Accepted',d(10)],['In Progress',d(9)],['Completed',d(8)]],createdAt:d(10)}]);
+ put('quotes',[{id:'Q-2001',requestId:'R-1000',techId:'T-2',items:[{name:'Gas refill',brand:'Generic R410A',price:3500,qty:1}],labor:1500,total:5000,eta:'1 day',notes:'Leak test included',status:'accepted',createdAt:d(11)}]);
+ put('bookings',[{id:'B-3001',requestId:'R-1000',quoteId:'Q-2001',customerId:'C-2',techId:'T-2',total:5000,payment:{status:'paid',method:'cash'},status:'Completed',history:[['Accepted',d(10)],['In Progress',d(9)],['Completed',d(8)]],createdAt:d(10)}]);
  put('reviews',[{id:'RV-1',bookingId:'B-3001',customerId:'C-2',techId:'T-2',stars:5,text:'Honest price, quick work.',createdAt:d(7)}]);
  put('complaints',[]);put('warnings',[]);put('logs',[]);localStorage.setItem(K+'ready','1');
 }
