@@ -5,3 +5,29 @@ input,select,textarea{width:100%;border:1px solid #d4dce6;border-radius:.5rem;pa
 input:focus,select:focus,textarea:focus{outline:2px solid #0E9F9A;border-color:transparent}
 
 html,body{overflow-x:hidden}input,select,textarea{font-size:16px}@media(min-width:768px){input,select,textarea{font-size:.875rem}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes door{0%,15%{transform:rotateY(0)}40%,70%{transform:rotateY(-80deg)}95%,100%{transform:rotateY(0)}}
+@keyframes hood{0%,15%{transform:rotate(0)}40%,70%{transform:rotate(-30deg)}95%,100%{transform:rotate(0)}}
+@keyframes lift{0%,15%{transform:translateY(0)}40%,70%{transform:translateY(-26px)}95%,100%{transform:translateY(0)}}
+@keyframes sway{0%,100%{transform:rotateY(-16deg) rotateX(3deg)}50%{transform:rotateY(16deg) rotateX(-2deg)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+.spin{animation:spin 1.2s linear infinite;transform-box:fill-box;transform-origin:center}
+.hood{animation:hood 6s ease-in-out infinite;transform-box:fill-box;transform-origin:left bottom}
+.lift{animation:lift 6s ease-in-out infinite}
+.sway{animation:sway 9s ease-in-out infinite,fadein .6s}
+.glow{animation:glow 2s ease-in-out infinite}
+section.bg-white{transition:transform .2s,box-shadow .2s}section.bg-white:hover{box-shadow:0 8px 20px rgba(11,37,69,.08)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@keyframes ex{0%,12%{transform:translate(0,0)}42%,68%{transform:translate(var(--dx),var(--dy))}98%,100%{transform:translate(0,0)}}
+@keyframes lbl{0%,30%{opacity:0}45%,68%{opacity:1}85%,100%{opacity:0}}
+@keyframes slideup{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+@keyframes floaty{50%{transform:translate(30px,25px) scale(1.1)}}
+.pt{animation:ex 7s ease-in-out infinite}.lbl{animation:lbl 7s ease-in-out infinite}
+.page{animation:slideup .35s ease-out}.pop{animation:pop .4s ease-out backwards}
+.blob,.blob2{position:absolute;border-radius:9999px;filter:blur(60px);animation:floaty 10s ease-in-out infinite}.blob2{animation-duration:14s;animation-direction:reverse}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+button:active{transform:scale(.97)}nav a{transition:background .2s,padding-left .2s}nav a:hover{padding-left:1rem}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
