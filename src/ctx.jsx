@@ -14,5 +14,13 @@ export function Provider({children}){
   const u=db.add('users',o.role==='technician'?{...o,status:'pending',docs:[],area:'',experience:0,specialization:'Car'}:{...o,status:'active'},o.role[0].toUpperCase());
   localStorage.setItem('ff_session',u.id);tick(x=>x+1);return{user:u}};
  return <C.Provider value={{me,login,logout,register,toast}}>{children}
+<<<<<<< HEAD
   <div className="fixed bottom-4 right-4 z-[60] space-y-2">{toasts.map(t=><div key={t.id} className={`page flex items-center px-4 py-3 rounded-lg shadow-lg text-white text-sm ${t.type==='err'?'bg-red-600':'bg-navy'}`}>{t.m}<button aria-label="Dismiss" className="ml-3 opacity-70 hover:opacity-100" onClick={()=>setT(a=>a.filter(y=>y.id!==t.id))}>×</button></div>)}</div></C.Provider>;
+=======
+<<<<<<< HEAD
+  <div className="fixed bottom-4 right-4 z-[60] space-y-2">{toasts.map(t=><div key={t.id} className={`page flex items-center px-4 py-3 rounded-lg shadow-lg text-white text-sm ${t.type==='err'?'bg-red-600':'bg-navy'}`}>{t.m}<button aria-label="Dismiss" className="ml-3 opacity-70 hover:opacity-100" onClick={()=>setT(a=>a.filter(y=>y.id!==t.id))}>×</button></div>)}</div></C.Provider>;
+=======
+  <div className="fixed bottom-4 right-4 z-[60] space-y-2">{toasts.map(t=><div key={t.id} className={`page px-4 py-3 rounded-lg shadow-lg text-white text-sm ${t.type==='err'?'bg-red-600':'bg-navy'}`}>{t.m}</div>)}</div></C.Provider>;
+>>>>>>> ebcd0318b699bf27a10d9bcc0747e09cb2db6b08
+>>>>>>> 672baaaabe209a9747345c71fa0bb90c23bc7d2e
 }

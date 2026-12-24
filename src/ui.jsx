@@ -1,5 +1,13 @@
 import {jsPDF} from 'jspdf';
+<<<<<<< HEAD
 import {useState,useEffect} from 'react';import {createPortal} from 'react-dom';import {X} from 'lucide-react';
+=======
+<<<<<<< HEAD
+import {useState,useEffect} from 'react';import {createPortal} from 'react-dom';import {X} from 'lucide-react';
+=======
+import {useState} from 'react';import {X} from 'lucide-react';
+>>>>>>> ebcd0318b699bf27a10d9bcc0747e09cb2db6b08
+>>>>>>> 672baaaabe209a9747345c71fa0bb90c23bc7d2e
 export const money=n=>'Rs '+Number(n||0).toLocaleString();
 export const fdate=s=>new Date(s).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
 const tone={'Free trial':'blue',Paid:'green',Expired:'red',paid:'green',submitted:'amber',unpaid:'red',verified:'green',active:'green',Completed:'green',resolved:'green',Resolved:'green',Fair:'green',pending:'amber',Pending:'amber',open:'amber',Submitted:'amber',Accepted:'blue','Under Review':'blue','In Progress':'blue',accepted:'blue',Slightly:'amber',rejected:'red',Rejected:'red',blocked:'red',inactive:'red',Cancelled:'red',Overpriced:'red',High:'red',Medium:'amber',Low:'blue'};
@@ -20,9 +28,27 @@ export function Ask({ask,onClose}){const [v,setV]=useState('');if(!ask)return nu
   <div className="flex gap-2 justify-end mt-4"><Btn v="o" onClick={onClose}>Cancel</Btn><Btn v={ask.danger?'d':'p'} disabled={ask.input&&!v.trim()} onClick={()=>{ask.ok(v);setV('');onClose()}}>Confirm</Btn></div></Modal>}
 export const fd=e=>{e.preventDefault();return Object.fromEntries(new FormData(e.target))};
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> ebcd0318b699bf27a10d9bcc0747e09cb2db6b08
+>>>>>>> 672baaaabe209a9747345c71fa0bb90c23bc7d2e
 export const dlQuote=(q,tech,req)=>{const d=new jsPDF();d.setFontSize(18);d.text('FairFix Quotation',14,18);d.setFontSize(10);
  [`Quotation ID: ${q.id}`,`Technician: ${tech}`,`Repair request: ${req}`,`Estimated time: ${q.eta}`,`Date: ${fdate(q.createdAt||new Date())}`].forEach((t,i)=>d.text(t,14,28+i*6));
  let y=64;d.setFont(undefined,'bold');[['Part',14],['Company',74],['Qty',124],['Price (Rs)',142],['Subtotal (Rs)',168]].forEach(([t,x])=>d.text(t,x,y));d.setFont(undefined,'normal');d.line(14,y+2,196,y+2);y+=9;
  q.items.forEach(i=>{d.text(String(i.name).slice(0,28),14,y);d.text(String(i.brand||'-').slice(0,24),74,y);d.text(String(i.qty),124,y);d.text(String(i.price),142,y);d.text(String(i.price*i.qty),168,y);y+=7;if(y>270){d.addPage();y=20}});
  y+=3;d.line(14,y,196,y);y+=8;d.text(`Labor: Rs ${q.labor}`,14,y);y+=8;d.setFontSize(13);d.setFont(undefined,'bold');d.text(`Total: Rs ${q.total}`,14,y);d.setFont(undefined,'normal');d.setFontSize(10);
  if(q.notes){y+=10;d.text(`Notes: ${q.notes}`,14,y,{maxWidth:180})}d.save(`${q.id}-quotation.pdf`)};
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+export const dlQuote=(q,tech,req)=>{const rows=q.items.map(i=>`<tr><td>${i.name}</td><td>${i.qty}</td><td>${i.price}</td><td>${i.price*i.qty}</td></tr>`).join('');
+ const html=`<html><body style="font-family:sans-serif;padding:24px"><h2>FairFix Quotation ${q.id}</h2><p>Technician: ${tech}<br>Request: ${req}<br>Estimated time: ${q.eta}</p><table border=1 cellpadding=6 style="border-collapse:collapse"><tr><th>Part</th><th>Qty</th><th>Price (Rs)</th><th>Subtotal (Rs)</th></tr>${rows}</table><p>Labor: Rs ${q.labor}</p><h3>Total: Rs ${q.total}</h3><p>${q.notes||''}</p></body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=`${q.id}-quotation.html`;a.click()};
+>>>>>>> 9eaec121ac61e02d6539e872272d84856a2e6845
+>>>>>>> ebcd0318b699bf27a10d9bcc0747e09cb2db6b08
+>>>>>>> 672baaaabe209a9747345c71fa0bb90c23bc7d2e
