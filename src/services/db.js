@@ -26,7 +26,11 @@ export function init(){
  put('requests',[{id:'R-1001',customerId:'C-DEMO',category:'Car',title:'Brake noise when stopping',description:'Squealing noise from front wheels. Brake gari ruk ke awaz karti hai.',location:'Gulshan-e-Iqbal',photos:[],status:'open',createdAt:d(2)},
   {id:'R-1000',customerId:'C-2',category:'AC',title:'AC not cooling',description:'1.5 ton split AC blows warm air.',location:'DHA Phase 6',photos:[],status:'booked',createdAt:d(12)}]);
  put('quotes',[{id:'Q-2001',requestId:'R-1000',techId:'T-2',items:[{name:'Gas refill',brand:'Generic R410A',price:3500,qty:1}],labor:1500,total:5000,eta:'1 day',notes:'Leak test included',status:'accepted',createdAt:d(11)}]);
+<<<<<<< HEAD
  put('bookings',[{id:'B-3001',requestId:'R-1000',quoteId:'Q-2001',customerId:'C-2',techId:'T-2',total:5000,payment:{status:'paid',method:'cash'},status:'Completed',history:[['Accepted',d(10)],['In Progress',d(9)],['Completed',d(8)]],createdAt:d(10)}]);
+=======
+ put('bookings',[{id:'B-3001',requestId:'R-1000',quoteId:'Q-2001',customerId:'C-2',techId:'T-2',total:5000,status:'Completed',history:[['Accepted',d(10)],['In Progress',d(9)],['Completed',d(8)]],createdAt:d(10)}]);
+>>>>>>> ebcd0318b699bf27a10d9bcc0747e09cb2db6b08
  put('reviews',[{id:'RV-1',bookingId:'B-3001',customerId:'C-2',techId:'T-2',stars:5,text:'Honest price, quick work.',createdAt:d(7)}]);
  put('complaints',[]);put('warnings',[]);put('logs',[]);localStorage.setItem(K+'ready','1');
 }
